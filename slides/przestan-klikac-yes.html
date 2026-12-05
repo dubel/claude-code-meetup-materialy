@@ -32,7 +32,7 @@ th { font-weight: 600; }
 body.shot * { animation: none !important; transition: none !important; }
 body.shot #counter, body.shot #lang { display: none; }
 #stage > section.offlang { display: none !important; }
-#lang { position: fixed; left: 16px; bottom: 10px; z-index: 11; font: 14px Inter, Arial, sans-serif; color: #7D8796;
+#lang { position: fixed; left: 16px; bottom: 10px; z-index: 11; cursor: pointer; font: 14px Inter, Arial, sans-serif; color: #7D8796;
   opacity: .45; transition: opacity .2s; user-select: none; }
 #lang:hover { opacity: 1; }
 #lang button { all: unset; cursor: pointer; padding: 2px 4px; letter-spacing: .06em; }
@@ -1012,7 +1012,7 @@ section {
   }
   if (langBox) {
     langBox.innerHTML = langs.map(l => `<button data-l="${l}">${l.toUpperCase()}</button>`).join('·');
-    langBox.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button'); if (b && b.dataset.l !== lang) toggleLang(); });
+    langBox.addEventListener('click', e => { e.stopPropagation(); toggleLang(); });
     useLang(lang);
   }
   if (params.has('grid')) {
