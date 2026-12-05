@@ -16,6 +16,7 @@ Opis wystąpienia „Przestań klikać Yes” i bio prelegenta (PL/EN): [`OPIS_I
 
 Możesz też pobrać plik `.html` (albo sklonować repo) i otworzyć go lokalnie.
 - `→` / spacja przełączają slajdy, `F` włącza pełny ekran, `G` pokazuje siatkę wszystkich slajdów.
+- „Przestań klikać Yes” / „Stop Clicking Yes”: przełącznik PL·EN w lewym dolnym rogu albo klawisz `L` (oba pliki zawierają obie wersje).
 - Plik działa offline; bez internetu zamiast fontów z Google Fonts pokażą się zapasowe.
 
 ---
