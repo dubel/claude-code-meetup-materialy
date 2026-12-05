@@ -492,7 +492,7 @@ section {
 <thead><tr><th>Agent</th><th>Hook przed narzędziem</th><th>Gdy hook się wysypie</th></tr></thead>
 <tbody>
 <tr><td>Claude Code</td><td class="mono">PreToolUse</td><td>przepuszcza, chyba że <span class="mono">"onFailure": "block"</span></td></tr>
-<tr><td>Codex</td><td class="mono">PreToolUse</td><td>przepuszcza</td></tr>
+<tr><td>Codex</td><td class="mono">PreToolUse</td><td>zwykle przepuszcza</td></tr>
 <tr><td>Cursor</td><td class="mono">beforeShellExecution</td><td>przepuszcza, chyba że <span class="mono">failClosed</span></td></tr>
 <tr><td>Gemini CLI</td><td class="mono">BeforeTool</td><td>przepuszcza</td></tr>
 <tr><td>Copilot</td><td class="mono">preToolUse</td><td><strong>blokuje</strong> (czyta też <span class="mono">.claude/settings.json</span>)</td></tr>
@@ -507,7 +507,7 @@ section {
 </div>
 </div>
 <div class="spacer"></div>
-<p class="note soft">Hooki daje narzędzie, nie model: Grok w Cursorze ma te same hooki co Claude w Cursorze. Stan wg dokumentacji producentów, listopad 2026.</p>
+<p class="note soft">Hooki daje narzędzie, nie model: Grok w Cursorze ma te same hooki co Claude w Cursorze. Stan wg dokumentacji producentów na 5.12.2026.</p>
 </section>
 <section id="s09-checklist" class="light">
 <p class="eyebrow">Checklista do sfotografowania</p>

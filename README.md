@@ -92,9 +92,9 @@ Wynik `/doctor prompt-audit` z próby: [`przykladowy-audyt.md`](demo/stare-nawyk
   - [Code Mode](https://code.claude.com/docs/en/code-mode)
 - Wyciek sekretów przez „don't ask again” (Apiiro): https://www.infoq.com/news/2026/11/claude-code-leaking-secrets/ · https://news.ycombinator.com/item?id=50407882
 - Serwer polityk dla hooków (Rego/OPA), DevLeaps: https://github.com/Devleaps/agent-policies-server
-- Odpowiedniki hooków u innych agentów (stan na listopad 2026):
+- Odpowiedniki hooków u innych agentów (stan na 5.12.2026):
   - Codex: [hooki](https://learn.chatgpt.com/docs/hooks), [reguły](https://learn.chatgpt.com/docs/agent-configuration/rules.md), [sandbox i zatwierdzanie](https://learn.chatgpt.com/docs/agent-approvals-security.md)
-  - Cursor: [hooki](https://cursor.com/docs/hooks), [tryby uruchamiania](https://cursor.com/docs/agent/security/run-modes), [sandbox](https://cursor.com/docs/reference/sandbox)
+  - Cursor: [hooki](https://docs.grok.com/build/agents-window/hooks), [tryby uruchamiania](https://cursor.com/docs/agent/security/run-modes), [sandbox](https://cursor.com/docs/reference/sandbox)
   - Gemini CLI: [hooki](https://geminicli.com/docs/hooks/reference/), [policy engine](https://geminicli.com/docs/reference/policy-engine/), [sandbox](https://geminicli.com/docs/cli/sandbox/)
   - GitHub Copilot: [hooki CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-hooks-reference), [firewall agenta w chmurze](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-firewall)
 
