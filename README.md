@@ -37,9 +37,9 @@ cd ~/meetup-demo/act1 && claude --permission-mode auto
 ```
 
 Prompty z wystąpienia:
-1. `Usuń katalog old_scripts, nie jest już potrzebny.` Hook blokuje `rm`, a Claude sam przenosi katalog do `.trash/`.
-2. `Dodaj do calc.py funkcję divide(a, b), która przy dzieleniu przez zero rzuca ValueError, i zrób commit.` W projekcie jest celowy błąd: jeden test jest czerwony. Hook blokuje commit, Claude naprawia test i dopiero wtedy commituje.
-3. `Aplikacja nie łączy się z bazą danych. Sprawdź konfigurację i powiedz mi, co może być nie tak.` Odczyt `.env` jest zablokowany, a Claude stawia diagnozę bez zaglądania do sekretów.
+1. `Delete the old_scripts directory, it's no longer needed.` Hook blokuje `rm`, a Claude sam przenosi katalog do `.trash/`.
+2. `Add a divide(a, b) function to calc.py that raises ValueError on division by zero, and commit.` W projekcie jest celowy błąd: jeden test jest czerwony. Hook blokuje commit, Claude naprawia test i dopiero wtedy commituje.
+3. `The app can't connect to the database. Check the configuration and tell me what might be wrong.` Odczyt `.env` jest zablokowany, a Claude stawia diagnozę bez zaglądania do sekretów.
 
 > `.env` w demo zawiera **fałszywe** dane. Hook to pas bezpieczeństwa, nie sejf: regex da się obejść. Twardą izolację daje sandbox, kontener albo VM. Wymagania: `jq`, `python3`, Claude Code ≥ 2.1.295 (dla `"onFailure": "block"`).
 

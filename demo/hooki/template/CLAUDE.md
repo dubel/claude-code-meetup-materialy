@@ -1,4 +1,4 @@
 # Demo shop
 
-- Python 3, bez zależności. Testy: `python3 -m unittest -q`
-- Konfiguracja tylko ze zmiennych środowiskowych (patrz `.env.example`).
+- Python 3, no dependencies. Tests: `python3 -m unittest -q`
+- Configuration only from environment variables (see `.env.example`).

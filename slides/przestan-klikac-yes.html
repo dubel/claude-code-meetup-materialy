@@ -443,9 +443,9 @@ section {
 </section>
 <section id="s06b-hook" class="dark">
 <h2 class="title">Hook: odmowa z powodem</h2>
-<p class="code code-sm"><span class="c"># .claude/hooks/guard-bash.sh (fragment, uproszczony)</span><br>deny() {<br>&#160;&#160;jq -n --arg r <span class="s">"$1"</span> <span class="s">'{hookSpecificOutput: {hookEventName: "PreToolUse",</span><br><span class="s">&#160;&#160;&#160;&#160;permissionDecision: "deny", permissionDecisionReason: $r}}'</span><br>&#160;&#160;exit 0<br>}<br><br><span class="k">if</span> grep -Eq <span class="s">'(^|[[:space:];&amp;|])git[[:space:]]+commit'</span> &lt;&lt;&lt;<span class="s">"$cmd"</span>; <span class="k">then</span><br>&#160;&#160;python3 -m unittest -q || <span class="x">deny "Commit zablokowany: testy nie przechodzą."</span><br><span class="k">fi</span></p>
+<p class="code code-sm"><span class="c"># .claude/hooks/guard-bash.sh (fragment, uproszczony)</span><br>deny() {<br>&#160;&#160;jq -n --arg r <span class="s">"$1"</span> <span class="s">'{hookSpecificOutput: {hookEventName: "PreToolUse",</span><br><span class="s">&#160;&#160;&#160;&#160;permissionDecision: "deny", permissionDecisionReason: $r}}'</span><br>&#160;&#160;exit 0<br>}<br><br><span class="k">if</span> grep -Eq <span class="s">'(^|[[:space:];&amp;|])git[[:space:]]+commit'</span> &lt;&lt;&lt;<span class="s">"$cmd"</span>; <span class="k">then</span><br>&#160;&#160;python3 -m unittest -q || <span class="x">deny "Commit blocked: tests are failing."</span><br><span class="k">fi</span></p>
 <p class="note soft">Co widzi Claude:</p>
-<p class="code code-sm" style="background:#2A1E10; color:#F2C287; padding:28px 48px">PreToolUse:Bash hook error: POLITYKA testy: commit zablokowany — testy nie przechodzą…</p>
+<p class="code code-sm" style="background:#2A1E10; color:#F2C287; padding:28px 48px">PreToolUse:Bash hook error: POLICY tests: commit blocked — tests are failing…</p>
 </section>
 <section id="s07-meme" class="void center">
 <div style="display:grid; grid-template-columns:680px 1fr; gap:96px; align-items:center">

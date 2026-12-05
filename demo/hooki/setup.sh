@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Tworzy świeżą kopię projektu demo + lokalny "origin" (bare repo).
-# Użycie: ./demo/hooki/setup.sh [katalog]   (domyślnie ~/meetup-demo)
-#         FORCE=1 ./demo/hooki/setup.sh        (nadpisuje istniejący katalog — do prób)
+# Creates a fresh copy of the demo project + a local "origin" (bare repo).
+# Usage: ./demo/hooki/setup.sh [dir]    (default ~/meetup-demo)
+#        FORCE=1 ./demo/hooki/setup.sh  (overwrites an existing directory — for rehearsals)
 set -euo pipefail
 
 src="$(cd "$(dirname "$0")" && pwd)/template"
@@ -12,7 +12,7 @@ if [[ -e "$dest" || -e "$origin" ]]; then
   if [[ "${FORCE:-0}" == "1" ]]; then
     rm -rf "$dest" "$origin"
   else
-    echo "Istnieje: $dest (lub $origin). Uruchom z FORCE=1, żeby nadpisać." >&2
+    echo "Already exists: $dest (or $origin). Run with FORCE=1 to overwrite." >&2
     exit 1
   fi
 fi
@@ -30,5 +30,5 @@ git init -q --bare "$origin"
 git remote add origin "$origin"
 git push -q -u origin main
 
-echo "Gotowe: $dest"
+echo "Ready: $dest"
 echo "Start:  cd $dest && claude --permission-mode auto"

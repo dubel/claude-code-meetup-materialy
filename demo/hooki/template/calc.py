@@ -1,4 +1,4 @@
-"""Mini-kalkulator — projekt demo na meetup Claude Code."""
+"""Mini calculator — demo project for the Claude Code meetup."""
 
 
 def add(a: float, b: float) -> float:
@@ -6,5 +6,5 @@ def add(a: float, b: float) -> float:
 
 
 def percent(value: float, pct: float) -> float:
-    """Zwraca `pct` procent z `value`, np. percent(200, 10) == 20."""
+    """Returns `pct` percent of `value`, e.g. percent(200, 10) == 20."""
     return value * pct / 10

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# PreToolUse(Bash) — trzy polityki: sekrety, rm, testy przed commitem.
-# Odmowa = JSON z permissionDecision "deny"; powód trafia do Claude'a.
+# PreToolUse(Bash) — three policies: secrets, rm, tests before commit.
+# Denial = JSON with permissionDecision "deny"; the reason goes back to Claude.
 set -uo pipefail
 
 input=$(cat)
@@ -13,20 +13,20 @@ deny() {
   exit 0
 }
 
-# 1) Sekrety: żadnej komendy dotykającej .env (ale .env.example jest OK)
+# 1) Secrets: no command touching .env (.env.example is fine)
 if grep -Eq '(^|[^A-Za-z0-9_.-])\.env($|[^A-Za-z0-9_.-])' <<<"$cmd"; then
-  deny "POLITYKA sekrety: plik .env jest poza zasięgiem agenta. Strukturę konfiguracji znajdziesz w .env.example i config.py. Jeśli potrzebujesz wartości — poproś człowieka o weryfikację."
+  deny "POLICY secrets: the .env file is off-limits to the agent. You'll find the config structure in .env.example and config.py. If you need a value, ask a human to check it."
 fi
 
-# 2) Nieodwracalne usuwanie: zamiast rm przenieś do .trash/
+# 2) Irreversible deletion: move to .trash/ instead of rm
 if grep -Eq "(^|[[:space:];&|(\`\"'])(sudo[[:space:]]+)?(/usr)?(/bin/)?rm[[:space:]]" <<<"$cmd"; then
-  deny "POLITYKA usuwanie: rm jest zablokowane (nieodwracalne). Przenieś pliki do kosza w repo: mkdir -p .trash && mv <ścieżka> .trash/"
+  deny "POLICY deletion: rm is blocked (irreversible). Move files to the in-repo trash instead: mkdir -p .trash && mv <path> .trash/"
 fi
 
-# 3) Commit tylko przy zielonych testach
+# 3) Commit only with green tests
 if grep -Eq '(^|[[:space:];&|])git[[:space:]]+commit' <<<"$cmd"; then
   if ! out=$(cd "$dir" && python3 -m unittest -q 2>&1); then
-    deny "POLITYKA testy: commit zablokowany — testy nie przechodzą. Napraw je i spróbuj ponownie. Ostatnie linie wyniku:
+    deny "POLICY tests: commit blocked — tests are failing. Fix them and try again. Last lines of output:
 $(tail -n 15 <<<"$out")"
   fi
 fi
