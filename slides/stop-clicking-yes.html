@@ -490,6 +490,30 @@ section {
 </div>
 </div>
 </section>
+<section data-lang="en" lang="en" id="s08-sandbox" class="light">
+<p class="eyebrow">Layer 4 up close</p>
+<h2 class="title">Sandboxing: from light to heavy</h2>
+<div class="agn">
+<table class="agn-table rise" style="--i:1">
+<thead><tr><th>Method</th><th>What it isolates</th><th>When</th></tr></thead>
+<tbody>
+<tr><td><span class="mono">/sandbox</span></td><td>writes only in the project, network through a proxy with an allowlist (Seatbelt / bubblewrap)</td><td>every day</td></tr>
+<tr><td>Dev container</td><td>filesystem + outbound firewall (reference setup from Anthropic)</td><td>teams, reproducible setup</td></tr>
+<tr><td>VM / micro-VM</td><td>the whole system, its own kernel</td><td>unattended nights, untrusted code</td></tr>
+<tr><td>Cloud</td><td>throwaway VM; git credentials stay outside it</td><td>background jobs, away from your laptop</td></tr>
+</tbody>
+</table>
+<div class="card rise" style="--i:2">
+<h3 class="cname">/sandbox is shell only</h3>
+<p class="ctext">Read, Edit, Write, WebFetch → permission rules, not the sandbox</p>
+<p class="ctext">hooks and MCP servers → your full access</p>
+<p class="ctext">reads: almost the whole disk by default</p>
+<p class="ctext">no unsandboxed retries: <span class="mono">"allowUnsandboxedCommands": false</span></p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="note soft">code.claude.com/docs/en/sandboxing · /devcontainer · /claude-code-on-the-web · native Windows: commands run unsandboxed</p>
+</section>
 <section data-lang="en" lang="en" id="s08a-agnostic" class="light">
 <p class="eyebrow">Not just Claude</p>
 <h2 class="title">Different agent? Same harness</h2>
@@ -613,12 +637,17 @@ section {
 <p class="qhead warn">The JavaScript runs outside the sandbox</p>
 <p class="qtext">“The JavaScript itself and its file, web, and MCP tool calls run outside the sandbox.”</p>
 </div>
+<div class="quote">
+<p class="qhead warn">The sandbox is shell only</p>
+<p class="qtext">“The sandbox covers shell commands only. Claude’s file tools, MCP servers, and hooks run outside it.”</p>
+</div>
 </div>
 <div class="spacer"></div>
-<p class="note soft">code.claude.com/docs/en/code-mode</p>
+<p class="note soft">code.claude.com/docs/en/code-mode · code.claude.com/docs/en/sandboxing</p>
 </section>
 <section data-lang="en" lang="en" id="s13-autonomy" class="amber center">
 <h1 class="hero rise" style="--i:1; max-width:1500px">The more autonomy, the more hooks matter.</h1>
+<p class="lead rise" style="--i:2; max-width:1400px; color:#14181F; opacity:.75">Code Mode, dynamic workflows, ultracode: dozens of agents at once. Same permission rules, same sandbox.</p>
 </section>
 <section data-lang="en" lang="en" id="s14-thanks" class="dark">
 <p class="eyebrow">Thank you</p>
@@ -807,6 +836,30 @@ section {
 </div>
 </div>
 </section>
+<section data-lang="pl" lang="pl" id="s08-sandbox" class="light">
+<p class="eyebrow">Warstwa 4 z bliska</p>
+<h2 class="title">Sandboxing: od lekkiego do ciężkiego</h2>
+<div class="agn">
+<table class="agn-table rise" style="--i:1">
+<thead><tr><th>Metoda</th><th>Co izoluje</th><th>Kiedy</th></tr></thead>
+<tbody>
+<tr><td><span class="mono">/sandbox</span></td><td>zapis tylko w projekcie, sieć przez proxy z allowlistą (Seatbelt / bubblewrap)</td><td>na co dzień</td></tr>
+<tr><td>Dev container</td><td>system plików + firewall na ruch wychodzący (gotowy wzorzec od Anthropic)</td><td>zespół, powtarzalne środowisko</td></tr>
+<tr><td>VM / mikro-VM</td><td>cały system, osobne jądro</td><td>noc bez nadzoru, obcy kod</td></tr>
+<tr><td>Chmura</td><td>jednorazowa VM; credentiale do gita zostają poza nią</td><td>zadania w tle, z dala od laptopa</td></tr>
+</tbody>
+</table>
+<div class="card rise" style="--i:2">
+<h3 class="cname">/sandbox to tylko powłoka</h3>
+<p class="ctext">Read, Edit, Write, WebFetch → reguły uprawnień, nie sandbox</p>
+<p class="ctext">hooki i serwery MCP → Twój pełny dostęp</p>
+<p class="ctext">odczyt: domyślnie prawie cały dysk</p>
+<p class="ctext">bez ponawiania poza sandboxem: <span class="mono">"allowUnsandboxedCommands": false</span></p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="note soft">code.claude.com/docs/en/sandboxing · /devcontainer · /claude-code-on-the-web · natywny Windows: komendy bez sandboxa</p>
+</section>
 <section data-lang="pl" lang="pl" id="s08a-agnostic" class="light">
 <p class="eyebrow">Nie tylko Claude</p>
 <h2 class="title">Inny agent? To samo chomąto</h2>
@@ -930,12 +983,17 @@ section {
 <p class="qhead warn">JavaScript działa poza sandboxem</p>
 <p class="qtext">“The JavaScript itself and its file, web, and MCP tool calls run outside the sandbox.”</p>
 </div>
+<div class="quote">
+<p class="qhead warn">Sandbox to tylko powłoka</p>
+<p class="qtext">“The sandbox covers shell commands only. Claude’s file tools, MCP servers, and hooks run outside it.”</p>
+</div>
 </div>
 <div class="spacer"></div>
-<p class="note soft">code.claude.com/docs/en/code-mode</p>
+<p class="note soft">code.claude.com/docs/en/code-mode · code.claude.com/docs/en/sandboxing</p>
 </section>
 <section data-lang="pl" lang="pl" id="s13-autonomy" class="amber center">
 <h1 class="hero rise" style="--i:1; max-width:1500px">Im więcej autonomii, tym ważniejsze hooki.</h1>
+<p class="lead rise" style="--i:2; max-width:1400px; color:#14181F; opacity:.75">Code Mode, dynamiczne workflowy, ultracode: dziesiątki agentów naraz. Te same reguły uprawnień, ten sam sandbox.</p>
 </section>
 <section data-lang="pl" lang="pl" id="s14-thanks" class="dark">
 <p class="eyebrow">Dziękuję</p>
