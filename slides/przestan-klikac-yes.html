@@ -1096,7 +1096,10 @@ section {
   }
   if (params.has('shot')) {
     document.body.classList.add('shot');
-    show(parseInt(params.get('shot'), 10) - 1, true);
+    if (params.has('step')) {
+      show(parseInt(params.get('shot'), 10) - 1);
+      frags(slides[i]).slice(0, parseInt(params.get('step'), 10)).forEach(el => el.classList.add('visible'));
+    } else show(parseInt(params.get('shot'), 10) - 1, true);
     return;
   }
   addEventListener('resize', fit);
