@@ -507,12 +507,12 @@ section {
 <h2 class="title">Honestly: what this doesn’t solve</h2>
 <div class="cards2">
 <div class="card rise" style="--i:1">
-<h3 class="cname">A hook is not a vault</h3>
-<p class="ctext">A regex can always be bypassed. Real isolation means a sandbox, container or VM.</p>
+<h3 class="cname">Hooks can be bypassed</h3>
+<p class="ctext">They catch <span style="white-space:nowrap">rm -rf</span>, not <span style="white-space:nowrap">/bin/rm</span> or <span style="white-space:nowrap">bash -c</span>. Real isolation means a sandbox, container or VM.</p>
 </div>
 <div class="card rise" style="--i:2">
-<h3 class="cname">Secrets outside the project</h3>
-<p class="ctext">op run, a secrets manager, runtime variables. The hook is the second line of defence.</p>
+<h3 class="cname">Don’t guard secrets, remove them</h3>
+<p class="ctext">op run, a secrets manager, runtime variables. What isn’t in the folder needs no guarding.</p>
 </div>
 <div class="card rise" style="--i:3">
 <h3 class="cname">False alarms cost</h3>
@@ -868,12 +868,12 @@ section {
 <h2 class="title">Uczciwie: czego to nie załatwia</h2>
 <div class="cards2">
 <div class="card rise" style="--i:1">
-<h3 class="cname">Hook to nie sejf</h3>
-<p class="ctext">Regex zawsze da się obejść. Twarda izolacja to sandbox, kontener albo VM.</p>
+<h3 class="cname">Hook da się obejść</h3>
+<p class="ctext">Łapie <span style="white-space:nowrap">rm -rf</span>, ale nie <span style="white-space:nowrap">/bin/rm</span> czy <span style="white-space:nowrap">bash -c</span>. Twarda izolacja to sandbox, kontener albo VM.</p>
 </div>
 <div class="card rise" style="--i:2">
-<h3 class="cname">Sekrety poza projektem</h3>
-<p class="ctext">op run, menedżer sekretów, zmienne w runtime. Hook to druga linia obrony.</p>
+<h3 class="cname">Sekretów nie pilnuj, zabierz je</h3>
+<p class="ctext">op run, menedżer sekretów, zmienne w runtime. Czego nie ma w katalogu, tego nie trzeba pilnować.</p>
 </div>
 <div class="card rise" style="--i:3">
 <h3 class="cname">Fałszywe alarmy kosztują</h3>
