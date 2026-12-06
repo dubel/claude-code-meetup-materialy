@@ -327,6 +327,17 @@ section {
 /* Slajd 3: karty strategii odsłaniane po kliknięciu */
 .card.fragment { opacity: 0; transform: translateY(20px); transition: opacity 350ms, transform 350ms; }
 .card.fragment.visible { opacity: 1; transform: translateY(0); }
+
+/* Slajd 12a: kto widzi każde wywołanie (dwie kolumny) */
+.seecols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 8px; }
+.seecol { background: #EAE5DA; border-radius: 16px; padding: 40px 44px; border-top: 8px solid; display: flex; flex-direction: column; gap: 22px; }
+.seecol.ok { border-color: #1F5F8B; } .seecol.warn { border-color: #9A5200; }
+.seecol .shead { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 48px; font-weight: 700; margin: 0 0 6px; }
+.seecol.ok .shead { color: #1F5F8B; } .seecol.warn .shead { color: #9A5200; }
+.seecol .sitem { font-size: 34px; line-height: 1.3; color: #14181F; margin: 0; }
+.seecol .sitem b { font-weight: 700; }
+.seecol .sdesc { display: block; font-size: 26px; line-height: 1.4; color: #4A5260; margin-top: 4px; }
+.seequotes { font-size: 21px; line-height: 1.45; color: #6C7380; font-style: italic; margin: 0; max-width: 1664px; }
 </style>
 </head>
 <body>
@@ -663,27 +674,23 @@ section {
 <p class="note soft">Experimental · v2.1.323+ · terminal only · CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1</p>
 </section>
 <section data-lang="en" lang="en" id="s12a-docs" class="light">
-<h2 class="title">What the docs say</h2>
-<div>
-<div class="quote">
-<p class="qhead ok">Hooks fire on every call</p>
-<p class="qtext">“Each tool call in the code goes through your deny and ask permission rules and PreToolUse hooks under the tool’s usual name.”</p>
+<p class="eyebrow">What the docs say</p>
+<h2 class="title">Code Mode: who sees every call?</h2>
+<div class="seecols">
+<div class="seecol ok rise" style="--i:1">
+<p class="shead">Sees every call</p>
+<p class="sitem"><b>deny / ask rules</b></p>
+<p class="sitem"><b>PreToolUse hooks</b></p>
+<p class="sitem"><span class="sdesc">both, even inside the code Claude wrote</span></p>
 </div>
-<div class="quote">
-<p class="qhead warn">The classifier sees code, not values</p>
-<p class="qtext">“the classifier reviews each piece of code before it runs, not each tool call. It doesn’t see values computed at run time … so keep rules or hooks for calls you must control.”</p>
-</div>
-<div class="quote">
-<p class="qhead warn">The JavaScript runs outside the sandbox</p>
-<p class="qtext">“The JavaScript itself and its file, web, and MCP tool calls run outside the sandbox.”</p>
-</div>
-<div class="quote">
-<p class="qhead warn">The sandbox is shell only</p>
-<p class="qtext">“The sandbox covers shell commands only. Claude’s file tools, MCP servers, and hooks run outside it.”</p>
+<div class="seecol warn rise" style="--i:2">
+<p class="shead">Sees only part</p>
+<p class="sitem"><b>Auto mode classifier</b><span class="sdesc">judges the code before it runs, not the values produced along the way</span></p>
+<p class="sitem"><b>Sandbox</b><span class="sdesc">shell commands only; the JavaScript and its file, web and MCP calls are outside it</span></p>
 </div>
 </div>
 <div class="spacer"></div>
-<p class="note soft">code.claude.com/docs/en/code-mode · code.claude.com/docs/en/sandboxing</p>
+<p class="seequotes">“Each tool call in the code goes through your deny and ask permission rules and PreToolUse hooks” · “the classifier reviews each piece of code before it runs, not each tool call” · “The JavaScript itself and its file, web, and MCP tool calls run outside the sandbox.” · “The sandbox covers shell commands only.” — code.claude.com/docs/en/code-mode · /sandboxing</p>
 </section>
 <section data-lang="en" lang="en" id="s13-autonomy" class="amber center">
 <h1 class="hero rise" style="--i:1; max-width:1500px">The more autonomy, the more hooks matter.</h1>
@@ -1030,27 +1037,23 @@ section {
 <p class="note soft">Eksperymentalny · v2.1.323+ · tylko terminal · CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1</p>
 </section>
 <section data-lang="pl" lang="pl" id="s12a-docs" class="light">
-<h2 class="title">Co mówi dokumentacja</h2>
-<div>
-<div class="quote">
-<p class="qhead ok">Hooki działają przy każdym wywołaniu</p>
-<p class="qtext">“Each tool call in the code goes through your deny and ask permission rules and PreToolUse hooks under the tool’s usual name.”</p>
+<p class="eyebrow">Co mówi dokumentacja</p>
+<h2 class="title">Code Mode: kto widzi każde wywołanie?</h2>
+<div class="seecols">
+<div class="seecol ok rise" style="--i:1">
+<p class="shead">Widzi każde wywołanie</p>
+<p class="sitem"><b>Reguły deny / ask</b></p>
+<p class="sitem"><b>Hooki PreToolUse</b></p>
+<p class="sitem"><span class="sdesc">oba także w środku kodu, który napisał Claude</span></p>
 </div>
-<div class="quote">
-<p class="qhead warn">Klasyfikator widzi kod, nie wartości</p>
-<p class="qtext">“the classifier reviews each piece of code before it runs, not each tool call. It doesn’t see values computed at run time … so keep rules or hooks for calls you must control.”</p>
-</div>
-<div class="quote">
-<p class="qhead warn">JavaScript działa poza sandboxem</p>
-<p class="qtext">“The JavaScript itself and its file, web, and MCP tool calls run outside the sandbox.”</p>
-</div>
-<div class="quote">
-<p class="qhead warn">Sandbox to tylko powłoka</p>
-<p class="qtext">“The sandbox covers shell commands only. Claude’s file tools, MCP servers, and hooks run outside it.”</p>
+<div class="seecol warn rise" style="--i:2">
+<p class="shead">Widzi tylko część</p>
+<p class="sitem"><b>Klasyfikator auto mode</b><span class="sdesc">ocenia kod przed uruchomieniem, nie wartości powstające w trakcie</span></p>
+<p class="sitem"><b>Sandbox</b><span class="sdesc">tylko komendy powłoki; JavaScript i jego wywołania plików, sieci i MCP są poza nim</span></p>
 </div>
 </div>
 <div class="spacer"></div>
-<p class="note soft">code.claude.com/docs/en/code-mode · code.claude.com/docs/en/sandboxing</p>
+<p class="seequotes">“Each tool call in the code goes through your deny and ask permission rules and PreToolUse hooks” · “the classifier reviews each piece of code before it runs, not each tool call” · “The JavaScript itself and its file, web, and MCP tool calls run outside the sandbox.” · “The sandbox covers shell commands only.” — code.claude.com/docs/en/code-mode · /sandboxing</p>
 </section>
 <section data-lang="pl" lang="pl" id="s13-autonomy" class="amber center">
 <h1 class="hero rise" style="--i:1; max-width:1500px">Im więcej autonomii, tym ważniejsze hooki.</h1>
