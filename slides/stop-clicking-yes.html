@@ -319,7 +319,7 @@ section {
 .hands { display: flex; flex-direction: column; gap: 28px; margin-top: 48px; }
 .hand { display: grid; grid-template-columns: 96px 1fr; align-items: baseline; gap: 24px; font-size: 56px; line-height: 1.2; font-weight: 600; }
 .hand .hnum { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 40px; color: #F2A33A; }
-.hand .mono { font-size: 44px; color: #F2C287; }
+.hand .mono { font-size: 44px; color: #F2C287; white-space: nowrap; }
 .hand.fragment { opacity: 0; transform: translateX(-24px); transition: opacity 350ms, transform 350ms; }
 .hand.fragment.visible { opacity: .38; transform: translateX(0); }
 .hand.fragment.visible.current-fragment { opacity: 1; }
@@ -343,12 +343,12 @@ section {
 </div>
 </section>
 <section data-lang="en" lang="en" id="s01a-hands" class="dark">
-<p class="eyebrow">Hands up ✋</p>
-<h2 class="title rise" style="--i:1">Who here…</h2>
+<p class="eyebrow">Show of hands ✋</p>
+<h2 class="title rise" style="--i:1">Raise your hand if you…</h2>
 <div class="hands">
-<div class="hand fragment"><span class="hnum">1</span><span>…clicked “Yes” this week without reading what you were agreeing to?</span></div>
-<div class="hand fragment"><span class="hnum">2</span><span>…has run Claude with <span class="mono">--dangerously-skip-permissions</span>?</span></div>
-<div class="hand fragment"><span class="hnum">3</span><span>…has at least one hook configured?</span></div>
+<div class="hand fragment"><span class="hnum">1</span><span>…clicked “Yes” this week without reading what you agreed to</span></div>
+<div class="hand fragment"><span class="hnum">2</span><span>…have run Claude with <span class="mono">--dangerously-skip-permissions</span></span></div>
+<div class="hand fragment"><span class="hnum">3</span><span>…have at least one hook set up</span></div>
 </div>
 </section>
 <section data-lang="en" lang="en" id="s01b-gauss" class="light">
