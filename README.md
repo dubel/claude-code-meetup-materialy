@@ -47,9 +47,10 @@ Prompty z wystąpienia:
 **Zrób to jutro:**
 1. `deny` dla rzeczy nieodwracalnych: `Bash(git push --force *)`, `Read(./.env)`.
 2. `ask` dla punktów kontrolnych: `Bash(git push *)`, `Bash(gh pr create *)`.
-3. Jeden hook `PreToolUse` z najważniejszą zasadą zespołu, z `"onFailure": "block"` (w Cursorze: `failClosed: true`).
+3. Zacznij od jednego hooka `PreToolUse` z najważniejszą zasadą zespołu, z `"onFailure": "block"` (w Cursorze: `failClosed: true`).
 4. `/sandbox`.
-5. `/auto-mode-setup`.
+5. `/auto-mode-setup`: opis zaufanego środowiska (repo, domeny, buckety), czyli mniej fałszywych blokad klasyfikatora.
+6. `/doctor prompt-audit`: przegląd CLAUDE.md pod kątem przestarzałych i sprzecznych instrukcji. To, co ma być prawem, przenieś do hooka.
 
 ## 2. „Twoje stare nawyki szkodzą Claude'owi”: demo i eksperyment
 
