@@ -314,6 +314,15 @@ section {
 .tweet-pop { position: absolute; right: 96px; bottom: 64px; width: 720px; height: auto; border-radius: 18px; box-shadow: 0 24px 64px rgba(0,0,0,.45); }
 .tweet-pop.fragment { opacity: 0; transform: translate(60px, 60px) rotate(-7deg) scale(.9); transition: opacity 500ms ease-out, transform 650ms cubic-bezier(.2,.9,.25,1.15); }
 .tweet-pop.fragment.visible { opacity: 1; transform: rotate(-2deg); }
+
+/* Slajd 1a: pytania do sali, odsłaniane po kolei */
+.hands { display: flex; flex-direction: column; gap: 28px; margin-top: 48px; }
+.hand { display: grid; grid-template-columns: 96px 1fr; align-items: baseline; gap: 24px; font-size: 56px; line-height: 1.2; font-weight: 600; }
+.hand .hnum { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 40px; color: #F2A33A; }
+.hand .mono { font-size: 44px; color: #F2C287; }
+.hand.fragment { opacity: 0; transform: translateX(-24px); transition: opacity 350ms, transform 350ms; }
+.hand.fragment.visible { opacity: .38; transform: translateX(0); }
+.hand.fragment.visible.current-fragment { opacity: 1; }
 </style>
 </head>
 <body>
@@ -331,6 +340,15 @@ section {
 <p class="mono pick">&gt; 1. Yes</p>
 <p class="mono">&#160;&#160;2. Yes, and don’t ask again</p>
 <p class="mono">&#160;&#160;3. No</p>
+</div>
+</section>
+<section data-lang="en" lang="en" id="s01a-hands" class="dark">
+<p class="eyebrow">Hands up ✋</p>
+<h2 class="title rise" style="--i:1">Who here…</h2>
+<div class="hands">
+<div class="hand fragment"><span class="hnum">1</span><span>…clicked “Yes” this week without reading what you were agreeing to?</span></div>
+<div class="hand fragment"><span class="hnum">2</span><span>…has run Claude with <span class="mono">--dangerously-skip-permissions</span>?</span></div>
+<div class="hand fragment"><span class="hnum">3</span><span>…has at least one hook configured?</span></div>
 </div>
 </section>
 <section data-lang="en" lang="en" id="s01b-gauss" class="light">
@@ -682,6 +700,15 @@ section {
 <p class="mono pick">&gt; 1. Yes</p>
 <p class="mono">&#160;&#160;2. Yes, and don’t ask again</p>
 <p class="mono">&#160;&#160;3. No</p>
+</div>
+</section>
+<section data-lang="pl" lang="pl" id="s01a-hands" class="dark">
+<p class="eyebrow">Ręce w górę ✋</p>
+<h2 class="title rise" style="--i:1">Kto z was…</h2>
+<div class="hands">
+<div class="hand fragment"><span class="hnum">1</span><span>…w tym tygodniu kliknął „Yes”, nie czytając, na co się zgadza?</span></div>
+<div class="hand fragment"><span class="hnum">2</span><span>…uruchomił Claude’a z <span class="mono">--dangerously-skip-permissions</span>?</span></div>
+<div class="hand fragment"><span class="hnum">3</span><span>…ma skonfigurowany choć jeden hook?</span></div>
 </div>
 </section>
 <section data-lang="pl" lang="pl" id="s01b-gauss" class="light">
@@ -1098,7 +1125,8 @@ section {
     document.body.classList.add('shot');
     if (params.has('step')) {
       show(parseInt(params.get('shot'), 10) - 1);
-      frags(slides[i]).slice(0, parseInt(params.get('step'), 10)).forEach(el => el.classList.add('visible'));
+      const k = parseInt(params.get('step'), 10);
+      frags(slides[i]).slice(0, k).forEach((el, j) => { el.classList.add('visible'); if (j === k - 1) el.classList.add('current-fragment'); });
     } else show(parseInt(params.get('shot'), 10) - 1, true);
     return;
   }
