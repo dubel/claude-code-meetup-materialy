@@ -459,17 +459,6 @@ section {
 <h1 class="hero rise" style="--i:1; max-width:1500px">Hard rules only for the irreversible.</h1>
 <p class="lead soft rise" style="--i:2; max-width:1400px">Editing files, tests, refactoring: let the agent run. Deleting, pushing, secrets, production: an explicit rule.</p>
 </section>
-<section data-lang="en" lang="en" id="s06-demo" class="void center">
-<p class="eyebrow">Live</p>
-<h1 class="hero rise" style="--i:1; font-size:200px">Demo</h1>
-<p class="code rise" style="--i:2; background:#14181F">~/meetup-demo <span class="x">$</span> claude --permission-mode auto</p>
-<div class="cards rise" style="--i:3; grid-template-columns:1fr 1fr 1fr 1fr; gap:24px">
-<p class="body soft"><span class="hl">1</span> · rm → trash</p>
-<p class="body soft"><span class="hl">2</span> · tests before commit</p>
-<p class="body soft"><span class="hl">3</span> · secrets</p>
-<p class="body soft"><span class="hl">4</span> · git push</p>
-</div>
-</section>
 <section data-lang="en" lang="en" id="s06a-config" class="dark">
 <h2 class="title">The whole config</h2>
 <div style="display:grid; grid-template-columns:1120px 1fr; gap:48px; align-items:center">
@@ -486,6 +475,17 @@ section {
 <p class="code code-sm"><span class="c"># .claude/hooks/guard-bash.sh (excerpt, simplified)</span><br>deny() {<br>&#160;&#160;jq -n --arg r <span class="s">"$1"</span> <span class="s">'{hookSpecificOutput: {hookEventName: "PreToolUse",</span><br><span class="s">&#160;&#160;&#160;&#160;permissionDecision: "deny", permissionDecisionReason: $r}}'</span><br>&#160;&#160;exit 0<br>}<br><br><span class="k">if</span> grep -Eq <span class="s">'(^|[[:space:];&amp;|])git[[:space:]]+commit'</span> &lt;&lt;&lt;<span class="s">"$cmd"</span>; <span class="k">then</span><br>&#160;&#160;python3 -m unittest -q || <span class="x">deny "Commit blocked: tests are failing."</span><br><span class="k">fi</span></p>
 <p class="note soft">What Claude sees:</p>
 <p class="code code-sm" style="background:#2A1E10; color:#F2C287; padding:28px 48px">PreToolUse:Bash hook error: POLICY tests: commit blocked — tests are failing…</p>
+</section>
+<section data-lang="en" lang="en" id="s06-demo" class="void center">
+<p class="eyebrow">Live</p>
+<h1 class="hero rise" style="--i:1; font-size:200px">Demo</h1>
+<p class="code rise" style="--i:2; background:#14181F">~/meetup-demo <span class="x">$</span> claude --permission-mode auto</p>
+<div class="cards rise" style="--i:3; grid-template-columns:1fr 1fr 1fr 1fr; gap:24px">
+<p class="body soft"><span class="hl">1</span> · rm → trash</p>
+<p class="body soft"><span class="hl">2</span> · tests before commit</p>
+<p class="body soft"><span class="hl">3</span> · secrets</p>
+<p class="body soft"><span class="hl">4</span> · git push</p>
+</div>
 </section>
 <section data-lang="en" lang="en" id="s07-meme" class="void center">
 <div style="display:grid; grid-template-columns:680px 1fr; gap:96px; align-items:center">
@@ -826,17 +826,6 @@ section {
 <h1 class="hero rise" style="--i:1; max-width:1500px">Twarde reguły tylko dla rzeczy nieodwracalnych.</h1>
 <p class="lead soft rise" style="--i:2; max-width:1400px">Edycja pliku, testy, refaktor: niech agent działa. Kasowanie, push, sekrety, produkcja: jawna reguła.</p>
 </section>
-<section data-lang="pl" lang="pl" id="s06-demo" class="void center">
-<p class="eyebrow">Na żywo</p>
-<h1 class="hero rise" style="--i:1; font-size:200px">Demo</h1>
-<p class="code rise" style="--i:2; background:#14181F">~/meetup-demo <span class="x">$</span> claude --permission-mode auto</p>
-<div class="cards rise" style="--i:3; grid-template-columns:1fr 1fr 1fr 1fr; gap:24px">
-<p class="body soft"><span class="hl">1</span> · rm → kosz</p>
-<p class="body soft"><span class="hl">2</span> · testy przed commitem</p>
-<p class="body soft"><span class="hl">3</span> · sekrety</p>
-<p class="body soft"><span class="hl">4</span> · git push</p>
-</div>
-</section>
 <section data-lang="pl" lang="pl" id="s06a-config" class="dark">
 <h2 class="title">Cała konfiguracja</h2>
 <div style="display:grid; grid-template-columns:1120px 1fr; gap:48px; align-items:center">
@@ -853,6 +842,17 @@ section {
 <p class="code code-sm"><span class="c"># .claude/hooks/guard-bash.sh (fragment, uproszczony)</span><br>deny() {<br>&#160;&#160;jq -n --arg r <span class="s">"$1"</span> <span class="s">'{hookSpecificOutput: {hookEventName: "PreToolUse",</span><br><span class="s">&#160;&#160;&#160;&#160;permissionDecision: "deny", permissionDecisionReason: $r}}'</span><br>&#160;&#160;exit 0<br>}<br><br><span class="k">if</span> grep -Eq <span class="s">'(^|[[:space:];&amp;|])git[[:space:]]+commit'</span> &lt;&lt;&lt;<span class="s">"$cmd"</span>; <span class="k">then</span><br>&#160;&#160;python3 -m unittest -q || <span class="x">deny "Commit blocked: tests are failing."</span><br><span class="k">fi</span></p>
 <p class="note soft">Co widzi Claude:</p>
 <p class="code code-sm" style="background:#2A1E10; color:#F2C287; padding:28px 48px">PreToolUse:Bash hook error: POLICY tests: commit blocked — tests are failing…</p>
+</section>
+<section data-lang="pl" lang="pl" id="s06-demo" class="void center">
+<p class="eyebrow">Na żywo</p>
+<h1 class="hero rise" style="--i:1; font-size:200px">Demo</h1>
+<p class="code rise" style="--i:2; background:#14181F">~/meetup-demo <span class="x">$</span> claude --permission-mode auto</p>
+<div class="cards rise" style="--i:3; grid-template-columns:1fr 1fr 1fr 1fr; gap:24px">
+<p class="body soft"><span class="hl">1</span> · rm → kosz</p>
+<p class="body soft"><span class="hl">2</span> · testy przed commitem</p>
+<p class="body soft"><span class="hl">3</span> · sekrety</p>
+<p class="body soft"><span class="hl">4</span> · git push</p>
+</div>
 </section>
 <section data-lang="pl" lang="pl" id="s07-meme" class="void center">
 <div style="display:grid; grid-template-columns:680px 1fr; gap:96px; align-items:center">
