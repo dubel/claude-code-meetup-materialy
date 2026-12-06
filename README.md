@@ -112,3 +112,4 @@ Wynik `/doctor prompt-audit` z próby: [`przykladowy-audyt.md`](demo/stare-nawyk
 - Zdjęcie Steve'a Jobsa na slajdzie „One more thing…”: Matthew Yohe, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Steve_Jobs_Headshot_2010-CROP_(cropped_2).jpg). Zmodyfikowane: dorysowane pikselowe okulary i cygaro.
 - Mem z krzywą Gaussa „sOfTwArE fAcToRy” na slajdzie 2: autor nieznany.
 - Zrzut tweeta ThePrimeagena (@ThePrimeagen, X, grudzień 2026, cytującego Steve'a Yegge'a) na slajdzie 2: użyty jako cytat i komentarz; przycięty o elementy interfejsu X.
+- Zrzut tweeta Kenta C. Doddsa (@kentcdodds, X, grudzień 2026) na slajdzie „Zapytaj agenta”: użyty jako cytat; przycięty o elementy interfejsu X.
