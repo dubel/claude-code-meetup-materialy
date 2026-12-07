@@ -309,6 +309,12 @@ section {
 .agn .card .mono { font-size: 24px; }
 .agn-table td.mono { padding-top: 21px; }
 
+/* Slajd 8s: tabela sandboxów na całą szerokość, z kolumną „nie chroni przed” */
+.sbx-table { font-size: 25px; margin-top: 8px; }
+.sbx-table td { padding: 14px 20px 14px 0; }
+.agn-table th.sbx-no { color: #B3261E; }
+.sbx-take { font-size: 36px; line-height: 1.3; font-weight: 600; margin: 36px 0 0; color: #14181F; }
+
 /* Slajd 1b: mem z krzywą Gaussa + nakładka z tweetem */
 .gauss-meme { position: absolute; left: 128px; top: 104px; height: 800px; width: auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 32px rgba(20,24,31,.12); }
 .tweet-pop { position: absolute; right: 96px; bottom: 64px; width: 720px; height: auto; border-radius: 18px; box-shadow: 0 24px 64px rgba(0,0,0,.45); }
@@ -349,6 +355,9 @@ section {
 .askprompts { display: flex; flex-direction: column; gap: 16px; margin-top: 56px; }
 .askprompt { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 27px; line-height: 1.35; background: #14181F; color: #EEF1F5; border-radius: 12px; padding: 16px 26px; margin: 0; }
 .askprompt .pr { color: #F2A33A; }
+
+/* Slajd 10: przykład zdania w Claude Code Anonymous */
+.anon-ex { margin-top: 36px; font-style: italic; }
 </style>
 </head>
 <body>
@@ -550,26 +559,19 @@ section {
 <section data-lang="pl" lang="pl" id="s08-sandbox" class="light">
 <p class="eyebrow">Warstwa 4 z bliska</p>
 <h2 class="title">Sandboxing: od lekkiego do ciężkiego</h2>
-<div class="agn">
-<table class="agn-table rise" style="--i:1">
-<thead><tr><th>Metoda</th><th>Co izoluje</th><th>Kiedy</th></tr></thead>
+<table class="agn-table sbx-table rise" style="--i:1">
+<colgroup><col style="width:15%"><col style="width:32%"><col style="width:33%"><col style="width:20%"></colgroup>
+<thead><tr><th>Metoda</th><th>Co izoluje</th><th class="sbx-no">Nie chroni przed</th><th>Kiedy</th></tr></thead>
 <tbody>
-<tr><td><span class="mono">/sandbox</span></td><td>zapis tylko w projekcie, sieć przez proxy z allowlistą (Seatbelt / bubblewrap)</td><td>na co dzień</td></tr>
-<tr><td>Dev container</td><td>system plików + firewall na ruch wychodzący (gotowy wzorzec od Anthropic)</td><td>zespół, powtarzalne środowisko</td></tr>
-<tr><td>VM / mikro-VM</td><td>cały system, osobne jądro</td><td>noc bez nadzoru, obcy kod</td></tr>
-<tr><td>Chmura</td><td>jednorazowa VM; credentiale do gita zostają poza nią</td><td>zadania w tle, z dala od laptopa</td></tr>
+<tr><td><span class="mono">/sandbox</span></td><td>zapis tylko w projekcie, sieć przez proxy z allowlistą (Seatbelt / bubblewrap)</td><td>Read/Edit/WebFetch, hookami i MCP; odczytem prawie całego dysku; wyciekiem przez dozwolone domeny</td><td>na co dzień</td></tr>
+<tr><td>Dev container</td><td>system plików + firewall na ruch wychodzący (gotowy wzorzec od Anthropic)</td><td>tym, co do niego zamontujesz (repo, tokeny w env); wyciekiem przez dozwolone domeny</td><td>zespół, powtarzalne środowisko</td></tr>
+<tr><td>VM / mikro-VM</td><td>cały system, osobne jądro</td><td>tym, co do niej wpuścisz: klucze, sieć, współdzielone katalogi</td><td>noc bez nadzoru, obcy kod</td></tr>
+<tr><td>Chmura</td><td>jednorazowa VM; credentiale do gita zostają poza nią</td><td>szkodą w repo w granicach uprawnień (np. zły kod na gałęzi)</td><td>zadania w tle, z dala od laptopa</td></tr>
 </tbody>
 </table>
-<div class="card rise" style="--i:2">
-<h3 class="cname">/sandbox to tylko powłoka</h3>
-<p class="ctext">Read, Edit, Write, WebFetch → reguły uprawnień, nie sandbox</p>
-<p class="ctext">hooki i serwery MCP → Twój pełny dostęp</p>
-<p class="ctext">odczyt: domyślnie prawie cały dysk</p>
-<p class="ctext">bez ponawiania poza sandboxem: <span class="mono">"allowUnsandboxedCommands": false</span></p>
-</div>
-</div>
+<p class="sbx-take rise" style="--i:2">Żaden sandbox nie chroni przed szkodą, na którą sam pozwoliłeś. <span class="hl">Od tego są deny, ask i hooki.</span></p>
 <div class="spacer"></div>
-<p class="note soft">code.claude.com/docs/en/sandboxing · /devcontainer · /claude-code-on-the-web · natywny Windows: komendy bez sandboxa</p>
+<p class="note soft">code.claude.com/docs/en/sandboxing · bez ponawiania poza sandboxem: <span class="mono">"allowUnsandboxedCommands": false</span> · Windows: tylko WSL2</p>
 </section>
 <section data-lang="pl" lang="pl" id="s08a-agnostic" class="light">
 <p class="eyebrow">Nie tylko Claude</p>
@@ -646,8 +648,9 @@ section {
 </section>
 <section data-lang="pl" lang="pl" id="s10-anonymous" class="dark center">
 <p class="eyebrow">Claude Code Anonymous</p>
-<h1 class="hero rise" style="--i:1; max-width:1600px">Byłem <span class="hl">___</span>,<br>kiedy Claude Code <span class="hl">___</span>.</h1>
-<p class="lead soft rise" style="--i:2">Jedno zdanie. Bez oceniania. Kto pierwszy?</p>
+<h1 class="hero rise" style="--i:1; max-width:1600px">Byłem/am <span class="hl">___</span>,<br>kiedy Claude Code <span class="hl">___</span>.</h1>
+<p class="lead soft rise" style="--i:2">Jedno zdanie: kiedy agent Cię zaskoczył? Bez oceniania. Kto pierwszy?</p>
+<p class="body soft rise anon-ex" style="--i:3">Np. „Byłem pewny, że Claude zawsze odpala testy przed commitem,<br>kiedy Claude Code spróbował zacommitować czerwony test.”</p>
 <p class="note soft" style="position:absolute; left:128px; right:128px; bottom:72px; text-align:center">Format „Claude Code Anonymous” wymyślił Peter Steinberger (twórca PSPDFKit). Pierwsza edycja: Londyn, sierpień 2025; potem m.in. Wiedeń, Berlin, Praga, San Francisco, Toronto i Nowy Jork. Bez nagrywania, jedno zdanie: „Byłem X, kiedy Claude Code Y”. · steipete.me/posts/2025/claude-code-anonymous</p>
 </section>
 <section data-lang="pl" lang="pl" id="s11-black" class="void" data-transition="fade">
@@ -926,26 +929,19 @@ section {
 <section data-lang="en" lang="en" id="s08-sandbox" class="light">
 <p class="eyebrow">Layer 4 up close</p>
 <h2 class="title">Sandboxing: from light to heavy</h2>
-<div class="agn">
-<table class="agn-table rise" style="--i:1">
-<thead><tr><th>Method</th><th>What it isolates</th><th>When</th></tr></thead>
+<table class="agn-table sbx-table rise" style="--i:1">
+<colgroup><col style="width:15%"><col style="width:32%"><col style="width:33%"><col style="width:20%"></colgroup>
+<thead><tr><th>Method</th><th>What it isolates</th><th class="sbx-no">Doesn’t protect against</th><th>When</th></tr></thead>
 <tbody>
-<tr><td><span class="mono">/sandbox</span></td><td>writes only in the project, network through a proxy with an allowlist (Seatbelt / bubblewrap)</td><td>every day</td></tr>
-<tr><td>Dev container</td><td>filesystem + outbound firewall (reference setup from Anthropic)</td><td>teams, reproducible setup</td></tr>
-<tr><td>VM / micro-VM</td><td>the whole system, its own kernel</td><td>unattended nights, untrusted code</td></tr>
-<tr><td>Cloud</td><td>throwaway VM; git credentials stay outside it</td><td>background jobs, away from your laptop</td></tr>
+<tr><td><span class="mono">/sandbox</span></td><td>writes only in the project, network through a proxy with an allowlist (Seatbelt / bubblewrap)</td><td>Read/Edit/WebFetch, hooks and MCP; reads of almost the whole disk; leaks through allowed domains</td><td>every day</td></tr>
+<tr><td>Dev container</td><td>filesystem + outbound firewall (reference setup from Anthropic)</td><td>whatever you mount into it (repo, tokens in env); leaks through allowed domains</td><td>teams, reproducible setup</td></tr>
+<tr><td>VM / micro-VM</td><td>the whole system, its own kernel</td><td>whatever you let in: keys, network, shared folders</td><td>unattended nights, untrusted code</td></tr>
+<tr><td>Cloud</td><td>throwaway VM; git credentials stay outside it</td><td>damage to the repo within its permissions (e.g. bad code on a branch)</td><td>background jobs, away from your laptop</td></tr>
 </tbody>
 </table>
-<div class="card rise" style="--i:2">
-<h3 class="cname">/sandbox is shell only</h3>
-<p class="ctext">Read, Edit, Write, WebFetch → permission rules, not the sandbox</p>
-<p class="ctext">hooks and MCP servers → your full access</p>
-<p class="ctext">reads: almost the whole disk by default</p>
-<p class="ctext">no unsandboxed retries: <span class="mono">"allowUnsandboxedCommands": false</span></p>
-</div>
-</div>
+<p class="sbx-take rise" style="--i:2">No sandbox protects you from damage you allowed. <span class="hl">That’s what deny, ask and hooks are for.</span></p>
 <div class="spacer"></div>
-<p class="note soft">code.claude.com/docs/en/sandboxing · /devcontainer · /claude-code-on-the-web · native Windows: commands run unsandboxed</p>
+<p class="note soft">code.claude.com/docs/en/sandboxing · no unsandboxed retries: <span class="mono">"allowUnsandboxedCommands": false</span> · Windows: WSL2 only</p>
 </section>
 <section data-lang="en" lang="en" id="s08a-agnostic" class="light">
 <p class="eyebrow">Not just Claude</p>
@@ -1023,7 +1019,8 @@ section {
 <section data-lang="en" lang="en" id="s10-anonymous" class="dark center">
 <p class="eyebrow">Claude Code Anonymous</p>
 <h1 class="hero rise" style="--i:1; max-width:1600px">I was <span class="hl">___</span><br>when Claude Code <span class="hl">___</span>.</h1>
-<p class="lead soft rise" style="--i:2">One sentence. No judgement. Who’s first?</p>
+<p class="lead soft rise" style="--i:2">One sentence: when did an agent surprise you? No judgement. Who’s first?</p>
+<p class="body soft rise anon-ex" style="--i:3">E.g. “I was sure Claude always runs the tests before committing,<br>when Claude Code tried to commit a failing test.”</p>
 <p class="note soft" style="position:absolute; left:128px; right:128px; bottom:72px; text-align:center">The “Claude Code Anonymous” format was created by Peter Steinberger (founder of PSPDFKit). First edition: London, August 2025; since then Vienna, Berlin, Prague, San Francisco, Toronto and New York, among others. No recording, one sentence: “I was X when Claude Code Y”. · steipete.me/posts/2025/claude-code-anonymous</p>
 </section>
 <section data-lang="en" lang="en" id="s11-black" class="void" data-transition="fade">
