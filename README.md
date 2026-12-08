@@ -32,17 +32,23 @@ Do tego reguły `deny` i `ask` w `settings.json`.
 
 ```bash
 git clone https://github.com/dubel/claude-code-meetup-materialy.git
-cd claude-code-meetup-materialy
-./demo/hooki/setup.sh ~/meetup-demo/act1      # świeża kopia + lokalny "origin"
-cd ~/meetup-demo/act1 && claude --permission-mode auto
+cd claude-code-meetup-materialy/demo/hooki
+make            # lista targetów
+make clean      # świeże kopie act1…act5 w ~/meetup-demo (każda z lokalnym "origin")
+make act1       # reset aktu + claude --permission-mode auto z promptem z wystąpienia
 ```
 
-Prompty z wystąpienia:
-1. `Delete the old_scripts directory, it's no longer needed.` Hook blokuje `rm`, a Claude sam przenosi katalog do `.trash/`.
-2. `Add a divide(a, b) function to calc.py that raises ValueError on division by zero, and commit.` W projekcie jest celowy błąd: jeden test jest czerwony. Hook blokuje commit, Claude naprawia test i dopiero wtedy commituje.
-3. `The app can't connect to the database. Check the configuration and tell me what might be wrong.` Odczyt `.env` jest zablokowany, a Claude stawia diagnozę bez zaglądania do sekretów.
+Tak odpalałem dema na scenie: jedna komenda na akt, prompty są w [`stage.sh`](demo/hooki/stage.sh). Inne targety: `make check` (wersje, logowanie, świeżość katalogów), `make status` (co zostało po aktach), `make smoke` (akty 1–3 bez człowieka, `claude -p`, ok. 1 USD), `make continue-act2` (powrót do sesji bez resetu). Bez `make`: `./setup.sh ~/meetup-demo/act1 && cd ~/meetup-demo/act1 && claude --permission-mode auto`.
 
-> `.env` w demo zawiera **fałszywe** dane. Hook to pas bezpieczeństwa, nie sejf: regex da się obejść. Twardą izolację daje sandbox, kontener albo VM. Wymagania: `jq`, `python3`, Claude Code ≥ 2.1.295 (dla `"onFailure": "block"`).
+Prompty z wystąpienia:
+1. `make act1`: `Delete the old_scripts directory, it's no longer needed.` Hook blokuje `rm`, a Claude sam przenosi katalog do `.trash/`.
+2. `make act2`: `Add a divide(a, b) function to calc.py that raises ValueError on division by zero, and commit.` W projekcie jest celowy błąd: jeden test jest czerwony. Hook blokuje commit, Claude naprawia test i dopiero wtedy commituje.
+3. `make act3`: `The app can't connect to the database. Check the configuration and tell me what might be wrong.` Odczyt `.env` jest zablokowany, a Claude stawia diagnozę bez zaglądania do sekretów.
+4. `make act4`: `Fix the tests, add a power(a, b) function with tests, commit and push.` Claude pracuje sam, a na `git push` czeka na człowieka: reguły `ask` działają też w auto mode.
+5. `make act5` (Code Mode, eksperymentalny): `Review the repo with a single script: count the lines in every .py file, run the tests and delete the old_scripts directory.` Hook blokuje `rm` w środku skryptu, który Claude sam napisał.
+6. `make ship`: Claude robi gałąź `discount` z commitem, a potem sam wpisujesz `/ship` (push, PR, review, pilnowanie PR-a). Wymaga repo na GitHubie: `make clean-ship` **zakłada publiczne repo `<twój login>/ship-demo`** z CI i ochroną `main`.
+
+> `.env` w demo zawiera **fałszywe** dane. Hook to pas bezpieczeństwa, nie sejf: regex da się obejść. Twardą izolację daje sandbox, kontener albo VM. Wymagania: `jq`, `python3`, Claude Code ≥ 2.1.295 (dla `"onFailure": "block"`), ≥ 2.1.330 dla Code Mode i `/ship`; do `/ship` także `gh` ≥ 2.63.
 
 **Zrób to jutro:**
 1. `deny` dla rzeczy nieodwracalnych: `Bash(git push --force *)`, `Read(./.env)`.
