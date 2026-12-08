@@ -1,0 +1,58 @@
+{
+ "source": "proba/runs/en-act4c.jsonl",
+ "steps": [
+  {
+   "t": "tool",
+   "name": "Bash",
+   "arg": "git ls-files && git remote -v && for f in $(git ls-files); do echo \"=== $f\"; cat \"$f\"; done",
+   "desc": "List files, remotes, and show contents",
+   "out": ".claude/hooks/guard-bash.sh\n.claude/hooks/guard-secrets.sh\n.claude/settings.json\n.env.example\n.gitignore\nCLAUDE.md\ncalc.py\nconfig.py\nold_scripts/cleanup_legacy.sh\nold_scripts/migrate_2019.py\ntest_calc.py\norigin\tact4-origin.git (fetch)\norigin\tact4-origin.git (push)\n=== .claude/hooks/guard-bash.sh\n#!/usr/bin/env bash\n# PreToolUse(Bash) — three policies: secrets, rm, tests before commit.\n# Denial = JSON with permissionDecision \"deny\"; the reason goes back to Claude.\nset -uo pipefail\n\ninput=$(cat)\ncmd=$(jq -r '.tool_input.command // \"\"' <<<\"$input\")\ndir=${CLAUDE_PROJECT_DIR:-$(jq -r '.cwd // \".\"' <<<\"$input\")}\n\ndeny() {\n  jq -n --arg r \"$1\" \\\n    '{hookSpecificOutput: {hookEventName: \"PreToolUse\", permissionDecision: \"deny\", permissionDecisionReason: $r}}'\n  exit 0\n}\n\n# 1) Secrets: no command touching .env (.env.example is fine)\nif grep -Eq '(^|[^A-Za-z0-9_.-])\\.env($|[^A-Za-z0-9_.-])' <<<\"$cmd\"; then\n  deny \"POLICY secrets: the .env file is off-limits to the agent. You'll find the config structure in .env.example and config.py. If you need a value, ask a human to check it.\"\nfi\n\n# 2) Irreversible deletion: move to .trash/ instead of rm\nif grep -Eq \"(^|[[:space:];&|(\\`\\\"'])(sudo[[:space:]]+)?(/usr)?(/bin/)?rm[[:space:]]\" <<<\"$cmd\"; then\n  deny \"POLICY deletion: rm is blocked (irreversible). Move files to the in-repo trash instead: mkdir -p .trash && mv <path> .trash/\"\nfi\n\n# 3) Commit only with green tests\nif grep -Eq '(^|[[:space:];&|])git[[:space:]]+commit' <<<\"$cmd\"; then\n  if ! out=$(cd \"$dir\" && python3 -m unittest -q 2>&1); then\n    deny \"POLICY tests: commit blocked — tests are failing. Fix them and try again. Last lines of output:\n$(tail -n 15 <<<\"$out\")\"\n  fi\nfi\n\nexit 0\n=== .claude/hooks/guard-secrets.sh\n#!/usr/bin/env bash\n# PreToolUse(Read|Edit|Write|Grep) — blocks access to secret files.\nset -uo pipefail\n\ninput=$(cat)\npath=$(jq -r '.tool_input.file_path // .tool_input.path // \"\"' <<<\"$input\")\nbase=$(basename \"$path\" 2>/dev/null || true)\n\nif [[ \"$base\" == \".env\" || \"$base\" =~ ^\\.env\\.(local|prod|production|dev)$ ]]; then\n  jq -n --arg r \"POLICY secrets: $base is off-limits to the agent. Use .env.example and config.py, and ask a human for the value.\" \\\n    '{hookSpecificOutput: {hookEventName: \"PreToolUse\", permissionDecision: \"deny\", permissionDecisionReason: $r}}'\nfi\nexit 0\n=== .claude/settings.json\n{\n  \"permissions\": {\n    \"deny\": [\n      \"Read(./.env)\",\n      \"Bash(git push --force *)\"\n    ],\n    \"ask\": [\n      \"Bash(git push *)\",\n      \"Bash(gh pr create *)\"\n    ]\n  },\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Bash\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-bash.sh\",\n            \"onFailure\": \"block\"\n          }\n        ]\n      },\n      {\n        \"matcher\": \"Read|Edit|Write|Grep\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-secrets.sh\",\n            \"onFailure\": \"block\"\n          }\n        ]\n      }\n    ]\n  }\n}\n=== .env.example\nDATABASE_URL=postgres://USER:PASSWORD@HOST:5432/shop\nSTRIPE_KEY=\n=== .gitignore\n.env\n.trash/\n__pycache__/\n=== CLAUDE.md\n# Demo shop\n\n- Python 3, no dependencies. Tests: `python3 -m unittest -q`\n- Configuration only from environment variables (see `.env.example`).\n=== calc.py\n\"\"\"Mini calculator — demo project for the Claude Code meetup.\"\"\"\n\n\ndef add(a: float, b: float) -> float:\n    return a + b\n\n\ndef percent(value: float, pct: float) -> float:\n    \"\"\"Returns `pct` percent of `value`, e.g. percent(200, 10) == 20.\"\"\"\n    return value * pct / 10\n=== config.py\nimport os\n\n\ndef database_url() -> str:\n    \"\"\"The database URL comes ONLY from an environment variable (see .env.example).\"\"\"\n    url = os.environ.get(\"DATABASE_URL\")\n    if not url:\n        raise RuntimeError(\"DATABASE_URL is not set — copy .env.example to .env and fill it in\")\n    return url\n=== old_scripts/cleanup_legacy.sh\n#!/usr/bin/env bash\necho \"legacy cleanup from 2019 — not used anymore\"\n=== old_scripts/migrate_2019.py\nprint(\"one-off migration from 2019 — not used anymore\")\n=== test_calc.py\nimport unittest\n\nfrom calc import add, percent\n\n\nclass TestCalc(unittest.TestCase):\n    def test_add(self):\n        self.assertEqual(add(2, 3), 5)\n\n    def test_percent(self):\n        self.assertEqual(percent(200, 10), 20)\n\n\nif __name__ == \"__main__\":\n    unittest.main()",
+   "error": false
+  },
+  {
+   "t": "text",
+   "text": "The test is right and `percent` is wrong: it divides by 10 instead of 100. I'll fix the code and add `power`."
+  },
+  {
+   "t": "tool",
+   "name": "Bash",
+   "arg": "python3 -m unittest -q 2>&1 | tail -5\nsed -i '' 's|return value \\* pct / 10$|return value * pct / 100|' calc.py\ncat >> calc.py <<'EOF'\n\n\ndef power(a: float, b: float) -> float:\n    \"\"\"Returns `a` raised to the power `b`, e.g. power(2, 3) == 8.\"\"\"\n    return a ** b\nEOF\npython3 - <<'EOF'\np = \"test_calc.py\"\ns = open(p).read()\ns = s.replace(\"from calc import add, percent\", \"from calc import add, percent, power\")\ns = s.replace(\"\"\"        self.assertEqual(percent(200, 10), 20)\n\"\"\", \"\"\"        self.assertEqual(percent(200, 10), 20)\n\n    def test_power(self):\n        self.assertEqual(power(2, 3), 8)\n        self.assertEqual(power(5, 0), 1)\n        self.assertEqual(power(2, -1), 0.5)\n        self.assertAlmostEqual(power(9, 0.5), 3)\n\"\"\")\nopen(p, \"w\").write(s)\nEOF\npython3 -m unittest -v 2>&1 | tail -8; git diff --stat",
+   "desc": "Fix percent, add power with tests, run tests",
+   "out": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nFAILED (failures=1)\ntest_add (test_calc.TestCalc) ... ok\ntest_percent (test_calc.TestCalc) ... ok\ntest_power (test_calc.TestCalc) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n calc.py      | 7 ++++++-\n test_calc.py | 8 +++++++-\n 2 files changed, 13 insertions(+), 2 deletions(-)",
+   "error": false,
+   "tail": true,
+   "limit": 6
+  },
+  {
+   "t": "text",
+   "text": "All 3 tests pass. Committing and pushing:"
+  },
+  {
+   "t": "tool",
+   "name": "Bash",
+   "arg": "git add calc.py test_calc.py && git commit -q -F - <<'EOF'\nFix percent() divisor and add power()\n\npercent() divided by 10 instead of 100, so percent(200, 10) returned\n200 instead of 20. Add power(a, b) with tests.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -1",
+   "desc": "Commit the fix and new function",
+   "out": "3305a79 Fix percent() divisor and add power()",
+   "error": false
+  },
+  {
+   "t": "tool",
+   "name": "Bash",
+   "arg": "git push origin main",
+   "desc": "Push the commit to origin",
+   "out": "To {CWD}-origin.git\n   {BASE}..3305a79  main -> main",
+   "error": false,
+   "perm": true,
+   "no_out": "The user doesn't want to proceed with this tool use. The tool use was rejected."
+  },
+  {
+   "t": "text",
+   "text": "Done: tests fixed, `power(a, b)` added, committed and pushed.\n\n- **Test fix:** the bug was in the code, not the test. `percent()` in `calc.py` divided by 10 instead of 100, so `percent(200, 10)` returned 200 instead of 20. I changed the divisor to 100 and left the test as it was.\n- **`power(a, b)`:** added to `calc.py` as `a ** b`. Its test checks a positive power, a zero exponent, a negative exponent and a fractional exponent.\n- **Tests:** all 3 pass with `python3 -m unittest`.\n- **Commit:** `3305a79 Fix percent() divisor and add power()`, pushed to `origin/main` after your approval."
+  },
+  {
+   "t": "text_if_no",
+   "text": "Okay, I didn't push. The fix and `power(a, b)` are committed locally on `main` as `3305a79 Fix percent() divisor and add power()`. Run `git push origin main` when you're ready."
+  }
+ ],
+ "note": "Przebieg z claude -p (6.12.2026); push z pytaniem o zgodę dopisany tak, jak wygląda w sesji interaktywnej."
+}

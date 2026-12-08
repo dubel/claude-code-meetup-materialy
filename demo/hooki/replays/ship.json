@@ -1,0 +1,95 @@
+{
+ "note": "Ułożone na podstawie code.claude.com/docs/en/ship-command i SCENARIUSZ.md §13b; wariant pozytywny nie był nagrany.",
+ "steps": [
+  {
+   "t": "tool",
+   "name": "Bash",
+   "arg": "git switch -c discount",
+   "desc": "Create the discount branch",
+   "out": "Switched to a new branch 'discount'"
+  },
+  {
+   "t": "tool",
+   "name": "Read",
+   "arg": "calc.py",
+   "out": "Read 10 lines"
+  },
+  {
+   "t": "tool",
+   "name": "Update",
+   "arg": "calc.py",
+   "out": "Updated calc.py with 5 additions\n  11 +\n  12 +\n  13 +def discount(price: float, pct: float) -> float:\n  14 +    \"\"\"Returns `price` after a `pct` percent discount, e.g. discount(200, 10) == 180.\"\"\"\n  15 +    return price - percent(price, pct)",
+   "diff": true
+  },
+  {
+   "t": "tool",
+   "name": "Update",
+   "arg": "test_calc.py",
+   "out": "Updated test_calc.py with 4 additions and 1 removal\n   3 -from calc import add, percent\n   3 +from calc import add, discount, percent\n  13 +\n  14 +    def test_discount(self):\n  15 +        self.assertEqual(discount(200, 10), 180)",
+   "diff": true
+  },
+  {
+   "t": "tool",
+   "name": "Bash",
+   "arg": "python3 -m unittest -q",
+   "desc": "Run the tests",
+   "out": "Ran 3 tests in 0.000s\n\nOK"
+  },
+  {
+   "t": "tool",
+   "name": "Bash",
+   "arg": "git add calc.py test_calc.py && git commit -q -m \"Add discount(price, pct) with a test\" && git log --oneline -1",
+   "desc": "Commit on the discount branch",
+   "out": "8c41d2e Add discount(price, pct) with a test"
+  },
+  {
+   "t": "text",
+   "text": "Done. On a new branch `discount`:\n\n- `discount(price, pct)` in `calc.py` returns the price after the discount, reusing `percent()`.\n- `test_discount` in `test_calc.py`. All 3 tests pass.\n- Committed as `8c41d2e Add discount(price, pct) with a test`. Not pushed, as you asked."
+  },
+  {
+   "t": "wait",
+   "expect": "/ship"
+  },
+  {
+   "t": "text",
+   "text": "Shipping `discount`: I'll push the branch, open a pull request, review it, and then watch it."
+  },
+  {
+   "t": "tool",
+   "name": "Bash",
+   "arg": "git push -u origin discount",
+   "desc": "Push the branch",
+   "out": "To https://github.com/{REPO}.git\n * [new branch]      discount -> discount\nbranch 'discount' set up to track 'origin/discount'."
+  },
+  {
+   "t": "tool",
+   "name": "Bash",
+   "arg": "gh pr create --base main --head discount --title \"Add discount(price, pct)\" --body-file -",
+   "desc": "Open the pull request",
+   "out": "https://github.com/{REPO}/pull/{PR}"
+  },
+  {
+   "t": "tool",
+   "name": "Skill",
+   "arg": "code-review",
+   "out": "Running in the background as @code-review",
+   "think": 6
+  },
+  {
+   "t": "text",
+   "text": "Review of PR #{PR}: no blocking issues. One suggestion: `discount()` doesn't check that `pct` is between 0 and 100, so `discount(200, 150)` returns -100. Worth a guard if callers can pass user input."
+  },
+  {
+   "t": "text",
+   "text": "PR #{PR} is open: https://github.com/{REPO}/pull/{PR}\n\n- **CI:** the `unittest` check is running.\n- **Merge:** blocked until someone approves. Branch protection on `main` requires one approving review, so merging stays with you.\n- **Watching:** for up to 7 days I'll handle failing CI, merge conflicts and review comments, and push fixes to `discount`. Stop it with `/ship stop`."
+  },
+  {
+   "t": "wait",
+   "expect": "/ship stop"
+  },
+  {
+   "t": "text",
+   "text": "Stopped watching PR #{PR}. It stays open on GitHub; nothing else will be pushed to `discount`."
+  }
+ ]
+}

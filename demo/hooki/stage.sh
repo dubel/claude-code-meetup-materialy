@@ -198,8 +198,18 @@ cmd_smoke() {
   echo "Logi: $logs"
 }
 
+cmd_dummy() {  # odtworzenie offline: wygląda jak Claude Code, nie potrzebuje sieci ani Claude'a
+  local n="$1" dir script
+  if [[ "$n" == ship ]]; then dir="$SHIP"; script=ship; else dir="$DEMO/act$n"; script="act$n"; fi
+  [[ -d "$dir" ]] && cd "$dir"
+  clear
+  exec python3 "$HERE/replay.py" "$HERE/replays/$script.json" --prompt "$(prompt "$n")" --cwd "$dir"
+}
+
 case "${1:-}" in
   act[1-5])       cmd_act "${1#act}" ;;
+  act[1-5]-dummy) n="${1%-dummy}"; cmd_dummy "${n#act}" ;;
+  ship-dummy)     cmd_dummy ship ;;
   continue-act[1-5]) cmd_continue "${1#continue-act}" ;;
   ship)           cmd_ship ;;
   ship-pr)        cmd_ship_pr ;;
@@ -210,5 +220,5 @@ case "${1:-}" in
   status)         cmd_status ;;
   config)         cmd_config ;;
   smoke)          cmd_smoke ;;
-  *) echo "Użycie: $0 act1…act5 | continue-act1…5 | ship | ship-pr | clean-acts | clean-ship | trust | check | status | config | smoke" >&2; exit 2 ;;
+  *) echo "Użycie: $0 act1…act5 | act1-dummy…act5-dummy | continue-act1…5 | ship | ship-dummy | ship-pr | clean-acts | clean-ship | trust | check | status | config | smoke" >&2; exit 2 ;;
 esac

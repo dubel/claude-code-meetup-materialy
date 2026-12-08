@@ -15,6 +15,7 @@ STAGE := $(CURDIR)/stage.sh
 .DEFAULT_GOAL := help
 
 .PHONY: help act1 act2 act3 act4 act5 continue-act1 continue-act2 continue-act3 continue-act4 continue-act5 \
+        act1-dummy act2-dummy act3-dummy act4-dummy act5-dummy ship-dummy \
         ship ship-pr clean clean-acts clean-ship trust check status config smoke
 
 help: ## ta lista
@@ -39,6 +40,11 @@ continue-act1 continue-act2 continue-act3 continue-act4 continue-act5:
 	@$(STAGE) $@
 continue-actN: ## (continue-act1…5) wróć do ostatniej sesji aktu, bez resetu
 	@echo "Użyj: make continue-act1 … continue-act5"
+
+act1-dummy act2-dummy act3-dummy act4-dummy act5-dummy ship-dummy:
+	@$(STAGE) $@
+actN-dummy: ## (act1-dummy…act5-dummy, ship-dummy) PLAN B offline: odtworzenie bez sieci i bez Claude'a
+	@echo "Użyj: make act1-dummy … act5-dummy albo make ship-dummy"
 
 ship: ## /ship: Claude robi gałąź discount + commit, potem TY wpisujesz /ship
 	@$(STAGE) $@

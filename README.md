@@ -38,7 +38,7 @@ make clean      # świeże kopie act1…act5 w ~/meetup-demo (każda z lokalnym 
 make act1       # reset aktu + claude --permission-mode auto z promptem z wystąpienia
 ```
 
-Tak odpalałem dema na scenie: jedna komenda na akt, prompty są w [`stage.sh`](demo/hooki/stage.sh). Inne targety: `make check` (wersje, logowanie, świeżość katalogów), `make status` (co zostało po aktach), `make smoke` (akty 1–3 bez człowieka, `claude -p`, ok. 1 USD), `make continue-act2` (powrót do sesji bez resetu). Bez `make`: `./setup.sh ~/meetup-demo/act1 && cd ~/meetup-demo/act1 && claude --permission-mode auto`.
+Tak odpalałem dema na scenie: jedna komenda na akt, prompty są w [`stage.sh`](demo/hooki/stage.sh). Inne targety: `make check` (wersje, logowanie, świeżość katalogów), `make status` (co zostało po aktach), `make smoke` (akty 1–3 bez człowieka, `claude -p`, ok. 1 USD), `make continue-act2` (powrót do sesji bez resetu), `make act1-dummy` … `act5-dummy` i `make ship-dummy` (plan B bez sieci: odtworzenie sesji w terminalu, [`replay.py`](demo/hooki/replay.py); akty 1–4 z prawdziwych prób, Code Mode i `/ship` ułożone na podstawie dokumentacji). Bez `make`: `./setup.sh ~/meetup-demo/act1 && cd ~/meetup-demo/act1 && claude --permission-mode auto`.
 
 Prompty z wystąpienia:
 1. `make act1`: `Delete the old_scripts directory, it's no longer needed.` Hook blokuje `rm`, a Claude sam przenosi katalog do `.trash/`.
