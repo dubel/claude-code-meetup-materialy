@@ -406,6 +406,9 @@ section.org > svg { display: block; width: 1920px; height: 1080px; }
 .ship-take { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 52px; font-weight: 700; line-height: 1.15; margin: 0; color: #14181F; }
 .ship-take .hl { color: #9A5200; }
 .seecol .sitem code { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; }
+#s13b-ship .seecol { padding: 30px 40px; gap: 14px; }
+#s13b-ship .seecol .sdesc { margin-top: 2px; }
+#s13b-ship { gap: 30px; }
 </style>
 </head>
 <body>
@@ -868,25 +871,25 @@ section.org > svg { display: block; width: 1920px; height: 1080px; }
 <p class="lead rise" style="--i:2; max-width:1400px; color:#14181F; opacity:.75">Code Mode, dynamiczne workflowy, ultracode: dziesiątki agentów naraz. Te same reguły uprawnień, ten sam sandbox.</p>
 </section>
 <section data-lang="pl" lang="pl" id="s13b-ship" class="light">
-<p class="eyebrow">Ostatni bezpiecznik · /ship</p>
-<h2 class="title rise" style="--i:1">Twoje hooki nie zatrzymają <span class="mono hl" style="font-size:.92em">/ship</span></h2>
-<p class="lead soft rise" style="--i:2; max-width:1500px">Sam commituje, pushuje, otwiera PR i pilnuje go do 7 dni.</p>
+<p class="eyebrow">Ostatni krok · /ship</p>
+<h2 class="title rise" style="--i:1">Agent dowozi PR. <span class="hl">Człowiek merguje.</span></h2>
+<p class="lead soft rise" style="--i:2; max-width:1500px">Jedna komenda: od skończonej zmiany do PR-a gotowego do review.</p>
 <div class="seecols">
-<div class="seecol warn rise" style="--i:3">
-<p class="shead">Nie zatrzyma go</p>
-<p class="sitem"><b>Hooki PreToolUse</b></p>
-<p class="sitem"><b>Klasyfikator auto mode</b></p>
-<p class="sitem"><b>Git hooki w repo</b><span class="sdesc">przy pushach w trakcie pilnowania PR-a</span></p>
+<div class="seecol ok rise" style="--i:3">
+<p class="shead">Robi agent</p>
+<p class="sitem"><b>Push i pull request</b><span class="sdesc">z opisem zmian</span></p>
+<p class="sitem"><b>Pierwsze review</b><span class="sdesc">/code-review, zanim zobaczy je człowiek</span></p>
+<p class="sitem"><b>Pilnuje PR-a do 7 dni</b><span class="sdesc">czerwone CI, konflikty, komentarze recenzentów</span></p>
 </div>
-<div class="seecol ok fragment">
-<p class="shead">Zatrzyma go</p>
-<p class="sitem"><b>Reguła deny</b><span class="sdesc"><code>Bash(git push *)</code>: push i PR zostają dla Ciebie</span></p>
-<p class="sitem"><b>Branch protection</b><span class="sdesc">zielone CI i akceptacja drugiej osoby przed merge</span></p>
+<div class="seecol warn fragment">
+<p class="shead">Zostaje człowiekowi</p>
+<p class="sitem"><b>Akceptacja i merge</b><span class="sdesc">wymusza to branch protection, nie dobra wola agenta</span></p>
+<p class="sitem"><b>Granica poza sesją</b><span class="sdesc">hooki nie obejmują własnego commita i pusha /ship</span></p>
 </div>
 </div>
 <p class="ship-take fragment">Hooki pilnują Twojej sesji. <span class="hl">Twojego main pilnuje GitHub.</span></p>
 <div class="spacer"></div>
-<p class="seequotes">“Claude Code runs <code>/ship</code>'s own commit, push, and pull request commands itself, outside the sandbox.” · PreToolUse hooks: “They don't run.” — code.claude.com/docs/en/ship-command</p>
+<p class="seequotes">“Merge the pull request yourself.” · “Claude Code runs <code>/ship</code>'s own commit, push, and pull request commands itself, outside the sandbox.” — code.claude.com/docs/en/ship-command</p>
 </section>
 <section data-lang="pl" lang="pl" id="s14-thanks" class="dark">
 <p class="eyebrow">Dziękuję</p>
@@ -1364,25 +1367,25 @@ section.org > svg { display: block; width: 1920px; height: 1080px; }
 <p class="lead rise" style="--i:2; max-width:1400px; color:#14181F; opacity:.75">Code Mode, dynamic workflows, ultracode: dozens of agents at once. Same permission rules, same sandbox.</p>
 </section>
 <section data-lang="en" lang="en" id="s13b-ship" class="light">
-<p class="eyebrow">The last safeguard · /ship</p>
-<h2 class="title rise" style="--i:1">Your hooks won't stop <span class="mono hl" style="font-size:.92em">/ship</span></h2>
-<p class="lead soft rise" style="--i:2; max-width:1500px">It commits, pushes, opens the PR and watches it for up to 7 days.</p>
+<p class="eyebrow">The last step · /ship</p>
+<h2 class="title rise" style="--i:1">The agent delivers the PR. <span class="hl">A human merges.</span></h2>
+<p class="lead soft rise" style="--i:2; max-width:1500px">One command: from a finished change to a PR ready for review.</p>
 <div class="seecols">
-<div class="seecol warn rise" style="--i:3">
-<p class="shead">Won't stop it</p>
-<p class="sitem"><b>PreToolUse hooks</b></p>
-<p class="sitem"><b>Auto mode's check</b></p>
-<p class="sitem"><b>Git hooks in the repo</b><span class="sdesc">on pushes while it watches the PR</span></p>
+<div class="seecol ok rise" style="--i:3">
+<p class="shead">The agent does</p>
+<p class="sitem"><b>Push and pull request</b><span class="sdesc">with a description of the change</span></p>
+<p class="sitem"><b>First review</b><span class="sdesc">/code-review, before a human sees it</span></p>
+<p class="sitem"><b>Watches the PR for 7 days</b><span class="sdesc">red CI, conflicts, reviewers' comments</span></p>
 </div>
-<div class="seecol ok fragment">
-<p class="shead">Will stop it</p>
-<p class="sitem"><b>A deny rule</b><span class="sdesc"><code>Bash(git push *)</code>: push and PR are left to you</span></p>
-<p class="sitem"><b>Branch protection</b><span class="sdesc">green CI and another person's approval before merge</span></p>
+<div class="seecol warn fragment">
+<p class="shead">Left to a human</p>
+<p class="sitem"><b>Approval and merge</b><span class="sdesc">enforced by branch protection, not the agent's goodwill</span></p>
+<p class="sitem"><b>A boundary outside the session</b><span class="sdesc">hooks don't cover /ship's own commit and push</span></p>
 </div>
 </div>
 <p class="ship-take fragment">Hooks guard your session. <span class="hl">GitHub guards your main.</span></p>
 <div class="spacer"></div>
-<p class="seequotes">“Claude Code runs <code>/ship</code>'s own commit, push, and pull request commands itself, outside the sandbox.” · PreToolUse hooks: “They don't run.” — code.claude.com/docs/en/ship-command</p>
+<p class="seequotes">“Merge the pull request yourself.” · “Claude Code runs <code>/ship</code>'s own commit, push, and pull request commands itself, outside the sandbox.” — code.claude.com/docs/en/ship-command</p>
 </section>
 <section data-lang="en" lang="en" id="s14-thanks" class="dark">
 <p class="eyebrow">Thank you</p>
